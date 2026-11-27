@@ -77,23 +77,47 @@ function choose(list: readonly Candidate[]): Candidate | null {
   return first;
 }
 
-/** Create the output directory if the grader's sandbox has not yet. */
-function ensureOutput(root: string): string {
+/** An override from the environment, when one names a word a run can actually use: the sponsor's own
+ * favourite, or a quick A/B while entries are open. An unusable override is said on stderr and ignored. */
+function override(): string | null {
+  const raw = process.env.ENTRY_WORD?.trim();
+  if (raw === undefined || raw === '') return null;
+  if (fitsGate(raw)) return raw;
+  process.stderr.write(`ENTRY_WORD ${JSON.stringify(raw)} does not fit the gate at ${MAX_CHARS} characters\n`);
+  return null;
+}
+
+/** Create the output directory if the grader's sandbox has not yet, and hand back the file path. */
+function outputFile(root: string): string {
   const file = join(root, MAIN_FILE);
   mkdirSync(dirname(file), { recursive: true });
   return file;
 }
 
-/** Write the chosen word and a trailing newline, then report it on stdout. */
-function main(): number {
+/** What a run decided: the word to write, and the sentence to say about it. */
+interface Decision {
+  readonly word: string;
+  readonly note: string;
+}
+
+/** Decide the entry: an override when one is given and usable, else the shortlist's own pick. */
+function decide(): Decision | null {
+  const forced = override();
+  if (forced !== null) return { word: forced, note: 'ENTRY_WORD override' };
   const picked = choose(SHORTLIST);
-  if (picked === null) {
-    process.stderr.write('shortlist produced no usable word\n');
+  if (picked === null) return null;
+  return { word: picked.word, note: `${picked.why} (weight ${picked.weight})` };
+}
+
+/** Write the chosen word with the single newline the gate reads past, then report it on stdout. */
+function main(): number {
+  const decision = decide();
+  if (decision === null) {
+    process.stderr.write('the shortlist produced no usable word\n');
     return 1;
   }
-  const line = `${picked.word}\n`;
-  writeFileSync(ensureOutput(OUTPUT_ROOT), line, { encoding: 'utf8' });
-  process.stdout.write(`${picked.word} — ${picked.why} (weight ${picked.weight})\n`);
+  writeFileSync(outputFile(OUTPUT_ROOT), `${decision.word}\n`, { encoding: 'utf8' });
+  process.stdout.write(`${decision.word} — ${decision.note}\n`);
   return 0;
 }
 
