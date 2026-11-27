@@ -17,8 +17,9 @@ interface Candidate {
   readonly why: string;
 }
 
-/** Where the grader's sandbox keeps the writable output tree. */
-const OUTPUT_ROOT = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+/** Where the grader's sandbox keeps the writable output tree. `||` too: an empty variable is no path,
+ * which the assignment `const ROOT = process.env.X ?? '/output'` would otherwise happily join under. */
+const OUTPUT_ROOT = process.env.MAKEFUN_OUTPUT_DIR || '/output';
 
 /** Set in MAIN_FILE, under the output root. */
 const MAIN_FILE = 'entry.txt';
