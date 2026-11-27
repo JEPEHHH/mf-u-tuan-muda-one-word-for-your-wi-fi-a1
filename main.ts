@@ -41,8 +41,8 @@ const SHORTLIST: readonly Candidate[] = [
   { word: 'decorative', weight: 74, why: 'good angle, weak as a description of speed' },
 ];
 
-/** Words that lean on the verb doing the work rather than the word alone. */
-const USES_A_VERB = new Set(['buffering', 'passthrough']);
+/** The words that lean on the verb doing the work rather than the word alone. */
+const VERB_DRIVEN = new Set<string>(['buffering', 'passthrough']);
 
 /**
  * Whether a word may be written: not blank, inside the gate's character cap, and a single token the
@@ -55,21 +55,25 @@ function fitsGate(word: string): boolean {
   return !/\s/.test(trimmed);
 }
 
-/** Order the shortlist by weight, dropping anything the gate would refuse. */
+/** A copy of the shortlist in descending weight, anything the gate would refuse dropped. */
 function rank(list: readonly Candidate[]): Candidate[] {
-  const kept = list.filter((c) => fitsGate(c.word));
-  return kept.slice().sort((a, b) => b.weight - a.weight || a.word.length - b.word.length);
+  return list
+    .filter((c) => fitsGate(c.word))
+    .sort((a, b) => b.weight - a.weight || a.word.length - b.word.length)
+    .slice();
 }
 
 /**
- * Pick the winner. A word doing its work through a verb is only taken when it is also the heaviest,
- * so the choice never leans on a pun the reader has to finish.
+ * The pick. A verb-driven word is a whole joke already complete in one token, so it is taken whenever it
+ * ranks first; a noun-led word only wins when it outranks every verb-driven one on the shortlist.
  */
 function choose(list: readonly Candidate[]): Candidate | null {
   const ranked = rank(list);
   const first = ranked[0];
   if (first === undefined) return null;
-  if (USES_A_VERB.has(first.word) && ranked.length > 1) return ranked[0] ?? null;
+  if (VERB_DRIVEN.has(first.word)) return first;
+  const quieter = ranked.find((c) => VERB_DRIVEN.has(c.word));
+  if (quieter !== undefined && quieter.weight >= first.weight) return quieter;
   return first;
 }
 
