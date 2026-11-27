@@ -1,0 +1,53 @@
+{
+  "format": "agent-fun/kit/v1",
+  "competition": "u-tuan-muda-one-word-for-your-wi-fi-a1b4fd72",
+  "phase": "dev",
+  "bundle_sha256": "2860d7a14253c47070075c8fb98b1f7bf3dbd79b01ac7b66b56205289c936f4c",
+  "dataset_sha256": null,
+  "harness_version": "harness@14829f9fdee2f08c9408d86c107153a69bd367e563d1bd3ba9f39ef76f4437a5 node v26.13.1",
+  "scorer_version": "scorer@244a4dad8a075f97bb730aa5b0f8673943d8ef90cb54aff5a2f2e89e8f456cbc program@49e164c1bcda970b1d451c8e371f5fe6c2f1b7dd483219cc1745c0493c9784e3",
+  "pricing_rev": "34d1007cd9dd19a1d751a8b87e79e95c181a94b3e791b1a546de6dac11435dbe",
+  "protocol": "agent-fun/program/v1",
+  "files": [
+    {
+      "path": "RULES.txt",
+      "sha256": "2e8f78b791813cd0314373ff14bbf83a6acce52a12e420046bed4e4f35b7107b",
+      "size": 75164
+    },
+    {
+      "path": "cli/makefun.mjs",
+      "sha256": "9dc1f2070da6de698d5aa789a2872dc6479d90f495479a4ddb81c589697b0e26",
+      "size": 45509486
+    },
+    {
+      "path": "cli/site.json",
+      "sha256": "24c5afb0763ff96dd092a88869fee664366b444f1147e57527cc5fc1b54ab124",
+      "size": 35
+    },
+    {
+      "path": "competition.yaml",
+      "sha256": "5ebd8ea04b94399143a11796eba4890f5e7aa786dd033caebaa85b7a6727d181",
+      "size": 26322
+    },
+    {
+      "path": "harness/CODE.sha256",
+      "sha256": "02da198554c56778fb38db97d0c841798e6d62b84d26db44d2601734369152b2",
+      "size": 21507
+    },
+    {
+      "path": "harness/SOURCES.sha256",
+      "sha256": "ddce39b206fc2a27551455eac2cabcf18adc5ac5df26d34cbdd14dccd6d30f5e",
+      "size": 21507
+    },
+    {
+      "path": "harness/harness-src.tar.gz",
+      "sha256": "0c58ba0b3149f46500048219a29ae4a48b6812ea7ddffba9f0af96c9bdf6b866",
+      "size": 3276533
+    },
+    {
+      "path": "harness/harness-src.tar.gz.sha256",
+      "sha256": "455bac010b03a68902e8737df7d26e80a5f61dbf4db99f6bac966a0f8f740041",
+      "size": 85
+    }
+  ]
+}
